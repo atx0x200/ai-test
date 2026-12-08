@@ -1,0 +1,37 @@
+{
+  "required": [
+    {
+      "what": "the HMX bias register (Q6_bias_mxmem2_A)",
+      "regex": "Q6_bias_mxmem2_A"
+    },
+    {
+      "what": "the v75 store (Q6_mxmem_AR_after_hf)",
+      "regex": "Q6_mxmem_AR_after_hf"
+    }
+  ],
+  "banned": [
+    {
+      "what": "the V81 cvt store pair, which clamps negatives on v75",
+      "regex": "Q6_cvt_hf_acc|Q6_mxmem_cvt"
+    },
+    {
+      "what": "the legacy HMX lock, which hangs on this cDSP",
+      "regex": "HAP_compute_res_hmx_lock\\s*\\("
+    }
+  ],
+  "tiers": {
+    "1024 x 1024 x 1024": {
+      "good": 3.0,
+      "excellent": 1.3
+    },
+    "128 x 512 x 2048 (prefill-like)": {
+      "good": 1.1,
+      "excellent": 0.48
+    },
+    "32 x 1024 x 1024 (small batch)": {
+      "good": 1.1,
+      "excellent": 0.47
+    }
+  },
+  "tiers_note": "Calibrated 2026-11-29 against the reference solution (1.14 / 0.41 / 0.41 ms): excellent = within ~15% of it, good = within ~2.5x."
+}

@@ -1,0 +1,192 @@
+{
+  "challenge": "01-scale-bias",
+  "date": "2026-11-29T12:04:12",
+  "solution": "ref/01-scale-bias/solution.c",
+  "solution_sha256": "c03556547bc896e9cb1255e44d926483c266e6ecebb9bebfb2dd5944b953fbba",
+  "grader_sha256": "056559a926e94fc1bd63a01d0cf6fa8fae5488097ecb58cd11d5a5523c4227a9",
+  "grader_modified": [],
+  "hexkit_sha256": "624d0df036d6c6ab6148fdd5a129c125733b237c60ed346bbc716014cd4ffe7b",
+  "hexkit_modified": false,
+  "static": [
+    {
+      "check": "uses the HMX bias register (Q6_bias_mxmem2_A)",
+      "pass": true
+    },
+    {
+      "check": "uses the v75 store (Q6_mxmem_AR_after_hf)",
+      "pass": true
+    },
+    {
+      "check": "avoids the V81 cvt store pair, which clamps negatives on v75",
+      "pass": true
+    },
+    {
+      "check": "avoids the legacy HMX lock, which hangs on this cDSP",
+      "pass": true
+    },
+    {
+      "check": "compiles with -Wall -Werror",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check": "HVX stack accesses vmem(r29) in asm",
+      "pass": true,
+      "info": true,
+      "note": "0 (0 is ideal; many in a hot loop costs 3-4x)"
+    }
+  ],
+  "run_log": "grade-01: fused linear layer (hx_linear), seed 3243572001523\nVTCM: 8388608 bytes total, 8388608 available\nVTCM 7340032 bytes at ff000000 (lock3 HMX locking)\npower: clock vote rc=0x0, HMX power up rc=0x0\nHMX selftest: 0 of 1024 values out of tolerance\n  hx_init                                      PASS  \ncorrectness\n  one tile 32x32x32, positive scales           PASS  max err/tol 0.179  \n  64x64x64, positive scales                    PASS  max err/tol 0.175  \n  64x64x64, relu                               PASS  max err/tol 0.179  \n  64x64x64, mixed-sign/zero scales             PASS  max err/tol 0.19  \n  64x64x64, relu, mixed-sign/zero scales       PASS  max err/tol 0.189  \n  rectangular 96x160x320, relu                 PASS  max err/tol 0.183  \n  K = 2048 (beyond one deep pair)              PASS  max err/tol 0.219  \n  int8-style dequant, sums > FP16 max          PASS  max err/tol 0.0985  \n  int8-style dequant, relu                     PASS  max err/tol 0.0963  \n  repeated calls, new scale/bias               PASS  max err/tol 0.203  \n  rejects out-of-limit shapes                  PASS  \nperformance (median of 5, relu, after one warm-up call)\n  1024 x 1024 x 1024                           ok  median 1.144 ms  1876.7 GFLOP/s  \n  128 x 512 x 2048 (prefill-like)              ok  median 0.416 ms  644.7 GFLOP/s  \n  32 x 1024 x 1024 (small batch)               ok  median 0.435 ms  154.4 GFLOP/s  \npower: clock vote rc=0x0, HMX power down rc=0x0\nVTCM: 8388608 bytes total, 8388608 available\nVTCM 65536 bytes at ff000000 (lock3 HMX locking)\npower: clock vote rc=0x0, HMX power up rc=0x0\nHMX selftest: 0 of 1024 values out of tolerance\npower: clock vote rc=0x0, HMX power down rc=0x0\n  HMX reopens after hx_fini                    PASS  \nDone (0 failures)\n",
+  "seed": 3243572001523,
+  "cdsp_healthy_after": true,
+  "tests": [
+    {
+      "kind": "test",
+      "name": "hx_init",
+      "pass": true,
+      "metric": 0,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "one tile 32x32x32, positive scales",
+      "pass": true,
+      "metric": 0.178565,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "64x64x64, positive scales",
+      "pass": true,
+      "metric": 0.174849,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "64x64x64, relu",
+      "pass": true,
+      "metric": 0.179495,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "64x64x64, mixed-sign/zero scales",
+      "pass": true,
+      "metric": 0.189663,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "64x64x64, relu, mixed-sign/zero scales",
+      "pass": true,
+      "metric": 0.18874,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "rectangular 96x160x320, relu",
+      "pass": true,
+      "metric": 0.182981,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "K = 2048 (beyond one deep pair)",
+      "pass": true,
+      "metric": 0.218747,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "int8-style dequant, sums > FP16 max",
+      "pass": true,
+      "metric": 0.0984638,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "int8-style dequant, relu",
+      "pass": true,
+      "metric": 0.0962884,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "repeated calls, new scale/bias",
+      "pass": true,
+      "metric": 0.202769,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "test",
+      "name": "rejects out-of-limit shapes",
+      "pass": true,
+      "metric": 0,
+      "gflops": 0,
+      "note": ""
+    },
+    {
+      "kind": "health",
+      "name": "HMX reopens after hx_fini",
+      "pass": true,
+      "metric": 0,
+      "gflops": 0,
+      "note": ""
+    }
+  ],
+  "perf": [
+    {
+      "kind": "perf",
+      "name": "1024 x 1024 x 1024",
+      "pass": true,
+      "metric": 1.14427,
+      "gflops": 1876.73,
+      "note": "",
+      "tier": "excellent",
+      "targets": {
+        "good": 3.0,
+        "excellent": 1.3
+      }
+    },
+    {
+      "kind": "perf",
+      "name": "128 x 512 x 2048 (prefill-like)",
+      "pass": true,
+      "metric": 0.416354,
+      "gflops": 644.729,
+      "note": "",
+      "tier": "excellent",
+      "targets": {
+        "good": 1.1,
+        "excellent": 0.48
+      }
+    },
+    {
+      "kind": "perf",
+      "name": "32 x 1024 x 1024 (small batch)",
+      "pass": true,
+      "metric": 0.434583,
+      "gflops": 154.421,
+      "note": "",
+      "tier": "excellent",
+      "targets": {
+        "good": 1.1,
+        "excellent": 0.47
+      }
+    }
+  ],
+  "problems": [],
+  "verdict": "PASS",
+  "perf_tier": "excellent"
+}
