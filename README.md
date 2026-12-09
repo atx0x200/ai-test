@@ -17,12 +17,26 @@ measured results.
 
 ## Setup
 
-The Makefile expects the Hexagon SDK 6.6.0.0 at `../Hexagon_SDK/6.6.0.0`.
+On the board (aarch64 Linux), after cloning:
 
 ```sh
-make links          # once: link run_main_on_hexagon and its DSP skeleton here
+./setup.sh          # once: downloads and installs the Hexagon SDK and tools here
 make 00-hello-run   # should print the arch version (0x8d75) and "Done"
 ```
+
+`setup.sh` (also `make setup`) downloads the community Hexagon SDK 6.7.0.0 and
+the ARM64 Hexagon tools 19.0.02 from Qualcomm's public download site, checks
+their SHA-256, and installs them in `Hexagon_SDK/` inside this project (about
+12 GB with the downloads in `.downloads/`; both are ignored by git). The SDK
+ships only x86-64 tools and expects version 21.0.04, so the script unpacks the
+ARM64 tools into its `tools/HEXAGON_Tools/19.0.02` and links `21.0.04` to them.
+It's safe to re-run. `make SDK=/path/to/Hexagon_SDK/<version>` uses another
+install.
+
+**Lesson 6 and `hexdma.h` need the SDK's userdma library**
+(`addons/compute/libs/userdma`), which the community SDK 6.7 doesn't include.
+Without it, `make check` skips lesson 6. Install the SDK's compute add-on into
+`Hexagon_SDK/6.7.0.0/addons/compute`, or pass `UDMA=/path/to/userdma/utils_lib`.
 
 * `make <lesson>-run` rebuilds and runs a lesson, then prints `output.txt`.
 * `DEFS="..."` passes compile-time options, e.g. `make 04-hmx-gemm-run DEFS="-DM=256 -DK=2048"`.
@@ -38,6 +52,7 @@ make 00-hello-run   # should print the arch version (0x8d75) and "Done"
 |---|---|
 | `00-…05-*.c` | the lessons |
 | `hexkit.h` | the helpers the lessons share: logging/timing, FP16, HVX, thread pool, HMX setup |
+| `setup.sh` | installs the Hexagon SDK and the ARM64 tools into `Hexagon_SDK/` (run once after cloning) |
 | `hexdma.h` | documented user-DMA wrappers over the SDK's userdma library (built from your SDK install) |
 | `lesson-template.c` | the starting point for a new lesson or challenge solution |
 | `AGENTS.md` (`CLAUDE.md`) | rules and workflow for AI coding agents working in this repo |

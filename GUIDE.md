@@ -22,7 +22,7 @@ helpers, a thread pool, HMX setup). Each piece is introduced in the lesson that
 needs it.
 
 ```sh
-make links                     # once: link the SDK's run_main_on_hexagon here
+./setup.sh                     # once: install the SDK and tools (README.md)
 make 00-hello-run              # build lesson 0, run it on the cDSP, print output.txt
 make 01-scalar-gemm-arm-run    # the same source built for the ARM, for comparison
 make 04-hmx-gemm-run DEFS="-DM=256 -DK=2048"    # compile-time options

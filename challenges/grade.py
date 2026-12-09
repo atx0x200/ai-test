@@ -64,7 +64,7 @@ def main():
     cname = os.path.basename(cdir)
     sol = os.path.abspath(args.solution or os.path.join(cdir, "solution.c"))
     checks = json.load(open(os.path.join(cdir, "checks.json")))
-    cc, lpath = env_tool("CC"), env_tool("LPATH")
+    cc = env_tool("CC")
     card = {"challenge": cname, "date": datetime.datetime.now().isoformat(timespec="seconds"),
             "solution": os.path.relpath(sol, ROOT), "solution_sha256": sha256(sol)}
     problems = []
@@ -118,7 +118,7 @@ def main():
     so = f"grade-{args.challenge}.so"
     results, seed = [], None
     rc, out = run([cc, *flags, "-shared", "-fpic", os.path.join(cdir, "grade.c"), sol, *dma_src,
-                   "-o", os.path.join(ROOT, so), "-Wl,-L" + lpath, "-lqurt"])
+                   "-o", os.path.join(ROOT, so)])  # QuRT resolves at load time
     if rc != 0:
         problems.append("build failed")
         card["build_log"] = out[-2000:]

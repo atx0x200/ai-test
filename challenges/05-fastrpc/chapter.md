@@ -62,7 +62,7 @@ steps **in this order**:
 
 ```sh
 sudo apt-get install make git
-git clone https://github.com/qualcomm/QAIC.git ../QAIC        # next to Hexagon_SDK
+git clone https://github.com/qualcomm/QAIC.git ../QAIC        # next to this project
 curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh   # only if ~/.ghcup is missing
 source ~/.ghcup/env
 ghcup install ghc 9.10.3
